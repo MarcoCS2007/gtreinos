@@ -1,0 +1,7 @@
+# PostgreSQL
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=gtreinos
+POSTGRES_USER=ZXlQEwLltfIGLGZGLknoYHLVhxxVNLUe
+POSTGRES_PASSWORD=BVHjE85qgAlzu5zpisSu50WucMLPum008npWVEmxA79Xl1ugNc0tCytXbw5Y0WOA

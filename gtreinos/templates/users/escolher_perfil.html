@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Escolha seu Perfil{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            
+            <h2 class="mb-3">Bem-vindo ao GTreinos!</h2>
+            <p class="lead text-muted mb-5">
+                Sua conta foi criada com sucesso. Para continuarmos, por favor, nos diga qual é o seu perfil:
+            </p>
+
+            <div class="card shadow-sm border-0 p-4">
+                <div class="card-body d-grid gap-4">
+                    
+                    <a href="{% url 'users:cadastro_aluno' %}" class="btn btn-primary btn-lg p-3">
+                        🏋️‍♂️ Sou Aluno
+                        <small class="d-block mt-1 fw-normal" style="font-size: 0.8rem;">
+                            Quero ver meus treinos e registrar minhas cargas
+                        </small>
+                    </a>
+
+                    <a href="{% url 'users:cadastro_professor' %}" class="btn btn-outline-dark btn-lg p-3">
+                        📋 Sou Professor
+                        <small class="d-block mt-1 fw-normal" style="font-size: 0.8rem;">
+                            Quero prescrever treinos e gerenciar alunos
+                        </small>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
