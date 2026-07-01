@@ -27,7 +27,7 @@ Como o projeto está conteinerizado, a instalação é rápida e não polui o se
 
 ### 1. Clone o repositório
 ```bash
-git clone [https://github.com/seu-usuario/gtreinos.git](https://github.com/seu-usuario/gtreinos.git)
+git clone [https://github.com/MarcoCS2007/gtreinos.git](https://github.com/MarcoCS2007/gtreinos.git)
 cd gtreinos
 2. Suba os containers
 O projeto utiliza um Makefile para simplificar os comandos do Docker. Para construir as imagens e subir o banco de dados e o servidor web, execute:
