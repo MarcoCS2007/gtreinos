@@ -1,54 +1,63 @@
-# gtreinos
+# GTreinos 🏋️‍♂️
 
-Projeto de gestão de treinos para a prática de arquitetura e deploy
+GTreinos é um sistema web desenvolvido em **Django** para gestão e acompanhamento de rotinas de musculação. A plataforma atua como uma ponte entre **Professores** (Personal Trainers) e **Alunos**, facilitando a prescrição de treinos focados em hipertrofia e o registro de progressão de carga (como *top sets* e divisões específicas de treino).
 
-[![Built with Cookiecutter Django](https://img.shields.io/badge/built%20with-Cookiecutter%20Django-ff69b4.svg?logo=cookiecutter)](https://github.com/cookiecutter/cookiecutter-django/)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+Este projeto foi construído seguindo boas práticas de desenvolvimento back-end, utilizando a arquitetura do **Cookiecutter Django** para garantir escalabilidade, isolamento de ambiente com Docker e uma estrutura modularizada de aplicativos.
 
-License: MIT
+## 🚀 Funcionalidades
 
-## Settings
+* **Autenticação e Perfis:** Sistema de login seguro (via `django-allauth`) com ramificação de perfis customizados:
+  * **Professor:** Pode criar, deletar e gerenciar prescrições de exercícios.
+  * **Aluno:** Visualiza os treinos do dia, registra a execução e monitora a carga atual.
+* **Dashboard Dedicado:** Redirecionamento inteligente dependendo do perfil do usuário logado.
+* **Gestão de Exercícios:** CRUD completo para a administração das rotinas de treino.
 
-Moved to [settings](https://cookiecutter-django.readthedocs.io/en/latest/1-getting-started/settings.html).
+## 🛠️ Tecnologias Utilizadas
 
-## Basic Commands
+* **Linguagem:** Python 3
+* **Framework:** Django 
+* **Banco de Dados:** PostgreSQL
+* **Infraestrutura:** Docker & Docker Compose
+* **Front-end:** HTML5, CSS3, Bootstrap 5
+* **Gerenciamento de Tarefas:** Makefile
 
-### Setting Up Your Users
+## ⚙️ Como executar o projeto localmente
 
-- To create a **normal user account**, just go to Sign Up and fill out the form. Once you submit it, you'll see a "Verify Your E-mail Address" page. Go to your console to see a simulated email verification message. Copy the link into your browser. Now the user's email should be verified and ready to go.
+Como o projeto está conteinerizado, a instalação é rápida e não polui o seu sistema operacional. Certifique-se de ter o **Docker** e o **Docker Compose** instalados na sua máquina.
 
-- To create a **superuser account**, use this command:
+### 1. Clone o repositório
+```bash
+git clone [https://github.com/seu-usuario/gtreinos.git](https://github.com/seu-usuario/gtreinos.git)
+cd gtreinos
+2. Suba os containers
+O projeto utiliza um Makefile para simplificar os comandos do Docker. Para construir as imagens e subir o banco de dados e o servidor web, execute:
 
-      uv run python manage.py createsuperuser
+Bash
+make up
+(O servidor estará rodando, mas o banco de dados ainda estará vazio).
 
-For convenience, you can keep your normal user logged in on Chrome and your superuser logged in on Firefox (or similar), so that you can see how the site behaves for both kinds of users.
+3. Aplique as Migrações
+Em um novo terminal (ou parando o container atual), crie as tabelas no PostgreSQL:
 
-### Type checks
+Bash
+make migrate
+4. Crie um Superusuário (Opcional, para acessar o Admin)
+Para gerenciar o sistema pelo painel nativo do Django:
 
-Running type checks with mypy:
+Bash
+make createsuperuser
+5. Acesse o sistema
+Abra o seu navegador e acesse:
 
-    uv run mypy gtreinos
+Aplicação Principal: http://localhost:8000
 
-### Test coverage
+Painel Administrativo: http://localhost:8000/admin/
 
-To run the tests, check your test coverage, and generate an HTML coverage report:
+🏗️ Estrutura do Projeto
+gtreinos/core/ - Views e templates gerais (Dashboard principal).
 
-    uv run coverage run -m pytest
-    uv run coverage html
-    uv run open htmlcov/index.html
+gtreinos/users/ - Gerenciamento de usuários, autenticação e definição de perfis (Aluno/Professor).
 
-#### Running tests with pytest
+gtreinos/exercicios/ - Lógica de criação, visualização e exclusão de treinos.
 
-    uv run pytest
-
-### Live reloading and Sass CSS compilation
-
-Moved to [Live reloading and SASS compilation](https://cookiecutter-django.readthedocs.io/en/latest/2-local-development/developing-locally.html#using-webpack-or-gulp).
-
-## Deployment
-
-The following details how to deploy this application.
-
-### Docker
-
-See detailed [cookiecutter-django Docker documentation](https://cookiecutter-django.readthedocs.io/en/latest/3-deployment/deployment-with-docker.html).
+Desenvolvido como projeto prático de arquitetura back-end com Django.
